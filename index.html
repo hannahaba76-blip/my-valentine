@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Imene ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            background: #0a0a1f;
+            overflow-x: hidden;
+            line-height: 1.8;
+            min-height: 100vh;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 2 L20 12 L30 12 L22 19 L26 30 L16 23 L6 30 L10 19 L2 12 L12 12 Z" fill="%23ff69b4" stroke="%23ffffff" stroke-width="1"/></svg>') 16 16, auto;
+        }
+
+        /* Animated Background */
+        #stars, #stars2, #stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        .pink-star {
+            background: #ff69b4 !important;
+            box-shadow: 0 0 15px #ff69b4;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Heart Nebula */
+        .heart-nebula {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(255, 105, 180, 0.3) 0%,
+                rgba(147, 112, 219, 0.2) 30%,
+                transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: -2;
+            animation: nebulaPulse 8s infinite ease-in-out;
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            to { transform: translateY(-100px) rotate(360deg); opacity: 0.8; }
+        }
+
+        /* Main Content */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .valentine-planet {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+            animation: planetFloat 6s ease-in-out infinite;
+        }
+
+        .planet-core {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #ff1493, #8a2be2);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #ff69b4,
+                       0 0 100px #9370db;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+        }
+
+        .planet-core:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 80px #ff1493, 0 0 150px #9370db;
+        }
+
+        .planet-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 220px;
+            height: 80px;
+            border: 3px solid rgba(255, 105, 180, 0.6);
+            border-radius: 50%;
+            border-top-color: transparent;
+            border-left-color: transparent;
+            animation: ringSpin 10s linear infinite;
+        }
+
+        .heart-satellite {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: satelliteOrbit 8s linear infinite;
+        }
+
+        @keyframes planetFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes ringSpin {
+            from { transform: translate(-50%, -50%) rotate(45deg); }
+            to { transform: translate(-50%, -50%) rotate(405deg); }
+        }
+
+        @keyframes satelliteOrbit {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #9370db, #ff69b4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5s infinite;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .imene-highlight {
+            font-size: 5rem;
+            background: linear-gradient(45deg, #ffd700, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: glowPulse 2s infinite;
+            filter: drop-shadow(0 0 20px #ff69b4);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px #ff69b4); }
+            50% { filter: drop-shadow(0 0 40px #ff1493); }
+        }
+
+        .date {
+            font-size: 1.3rem;
+            color: #ffb6c1;
+            margin: 20px 0;
+        }
+
+        /* Message Box */
+        .message-box {
+            max-width: 700px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: #ffb6c1;
+            font-size: 1.5rem;
+        }
+
+        .message-header i {
+            color: #ff1493;
+            font-size: 2rem;
+        }
+
+        #valentineMessage {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 5px solid #ff69b4;
+            text-align: left;
+        }
+
+        /* Love Stats */
+        .love-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .stat-card {
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 105, 180, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff69b4;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #ffb6c1;
+            margin-top: 10px;
+        }
+
+        /* Photo Gallery with Real Images */
+        .gallery {
+            max-width: 1000px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 40px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .photo-item {
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ff69b4;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            padding: 10px;
+            color: #ffb6c1;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Footer */
+        .galaxy-footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 50px;
+            border-top: 2px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .heart-constellation {
+            font-size: 2rem;
+            letter-spacing: 15px;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .footer-signature {
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .imene-highlight { font-size: 3.5rem; }
+            .message-box { padding: 20px; }
+            #valentineMessage { font-size: 1.1rem; padding: 20px; }
+            .love-stats { grid-template-columns: 1fr; }
+            .photo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart Nebula -->
+    <div class="heart-nebula"></div>
+
+    <!-- Background Stars -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- Floating Hearts (added by JS) -->
+    <div id="floatingHearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="valentine-planet" id="mainPlanet">
+            <div class="planet-core"></div>
+            <div class="planet-ring"></div>
+            <div class="heart-satellite">❤️</div>
+        </div>
+
+        <h1>Happy Valentine's Day</h1>
+        <div class="imene-highlight">IMENE</div>
+        <div class="date">February 14, 2025</div>
+        <p style="color: #ffb6c1; font-size: 1.2rem;">✨ You are my universe ✨</p>
+    </section>
+
+    <!-- Valentine Message Section (Fixed Message) -->
+    <div class="message-box">
+        <div class="message-header">
+            <i class="fas fa-heart"></i>
+            <span>A Message From Your Valentine</span>
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div id="valentineMessage">
+            My dearest Imene, ❤️
+
+            Though galaxies of distance separate us tonight, my heart beats only for you. They say space is cold and empty, but your love fills every light-year between us with warmth brighter than a thousand suns.
+
+Some days the distance feels like an ocean I cannot cross. But then I close my eyes and I can still feel your hand in mine, your laughter echoing in my memory, the way your eyes light up when you smile. And suddenly you're not so far away.
+
+Every video call is like catching stardust. Every message from you is a constellation I trace with my fingers. Every "good morning" and "good night" bridges the miles between us.
+
+One day, the distance will be just a memory. One day, I'll wake up next to you every morning. One day, we'll look back at these moments and marvel at how strong our love had to be to survive the miles.
+
+Until then, my love, know that you are my North Star. No matter how far apart we are, I will always find my way back to you.
+
+You are worth every mile, every time zone, every lonely night. You are worth the wait.
+
+I love you to the moon and back, across every galaxy, through every dimension, for all of eternity.
+
+Forever yours, across any distance,
+ 
+              Your s9cha Hannah ✨
+        </div>
+    </div>
+
+    <!-- Love Stats -->
+    <div class="love-stats">
+        <div class="stat-card">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Light Years of Love</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">❤️</div>
+            <div class="stat-label">Galaxies of Happiness</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">✨</div>
+            <div class="stat-label">Starbright Moments</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">🌙</div>
+            <div class="stat-label">Moonlit Kisses</div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery - Your Memories -->
+    <div class="gallery">
+        <h2><i class="fas fa-camera-retro"></i> Our Galaxy <i class="fas fa-camera-retro"></i></h2>
+        <div class="photo-grid">
+            <!-- REPLACE THESE WITH YOUR PHOTOS -->
+            <!-- Put your photos in the same folder as this HTML file -->
+            <!-- Name them: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg -->
+            
+            <div class="photo-item">
+                <img src="image01.jpg" alt="Imene and me" class="gallery-image">
+                <div class="photo-caption">My beautiful Imene ❤️</div>
+            </div>
+            <div class="photo-item">
+                <img src="image02.jpg" alt="Imene and me" class="gallery-image">
+                <div class="photo-caption">You and me ✨</div>
+            </div>
+            <div class="photo-item">
+                <img src="image03.jpg" alt="Imene and me" class="gallery-image">
+                <div class="photo-caption">🌙</div>
+            </div>
+            <div class="photo-item">
+                <img src="image04.jpg" alt="Imene and me" class="gallery-image">
+                <div class="photo-caption">💕</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="galaxy-footer">
+        <div class="heart-constellation">
+            ❤️ ✦ ✧ ⋆ ☾ ⋆ ✧ ✦ ❤️
+        </div>
+        <p style="color: #ffb6c1; margin: 20px 0;">
+            Made with infinite love in a galaxy far, far away...
+        </p>
+        <p class="footer-signature">For Imene, My Valentine Forever ❤️</p>
+        <p style="color: #9370db; margin-top: 20px;">February 14, 2025</p>
+    </footer>
+
+    <script>
+        // ====================
+        // 1. BACKGROUND STARS
+        // ====================
+        function createStars(containerId, count, isPink = false) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                if (isPink && Math.random() > 0.7) star.classList.add('pink-star');
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                container.appendChild(star);
+            }
+        }
+
+        createStars('stars', 150);
+        createStars('stars2', 100, true);
+        createStars('stars3', 75);
+
+        // ====================
+        // 2. FLOATING HEARTS
+        // ====================
+        const heartsContainer = document.getElementById('floatingHearts');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕'][Math.floor(Math.random() * 5)];
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDuration = `${Math.random() * 8 + 5}s`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.fontSize = `${Math.random() * 30 + 10}px`;
+            heartsContainer.appendChild(heart);
+        }
+
+        // ====================
+        // 3. SPARKLE EFFECT ON PLANET CLICK
+        // ====================
+        function createSparkles(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.width = '6px';
+                sparkle.style.height = '6px';
+                sparkle.style.background = ['#ff69b4', '#ff1493', '#ffd700'][Math.floor(Math.random() * 3)];
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.left = `${x}px`;
+                sparkle.style.top = `${y}px`;
+                sparkle.style.zIndex = '1000';
+                sparkle.style.boxShadow = '0 0 10px currentColor';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 60 + 20;
+                const duration = Math.random() * 500 + 400;
+                
+                document.body.appendChild(sparkle);
+                
+                sparkle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                }).onfinish = () => sparkle.remove();
+            }
+        }
+
+        const planet = document.getElementById('mainPlanet');
+        planet.addEventListener('click', (e) => {
+            createSparkles(e.clientX, e.clientY);
+        });
+
+        // ====================
+        // 4. RANDOM LOVE NOTES
+        // ====================
+        const loveNotes = [
+            "I love you to the moon and back, Imene! 🌙",
+            "You're my favorite notification ❤️",
+            "You stole my heart like a shooting star ✨",
+            "Imene, I wanna be ur s9cha forever",
+            "Every day with you is Valentine's Day ❤️"
+        ];
+
+        // Random love note every 30 seconds
+        setInterval(() => {
+            const randomNote = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+            const note = document.createElement('div');
+            note.style.position = 'fixed';
+            note.style.bottom = '20px';
+            note.style.right = '20px';
+            note.style.background = 'rgba(255, 105, 180, 0.2)';
+            note.style.backdropFilter = 'blur(10px)';
+            note.style.padding = '15px 25px';
+            note.style.borderRadius = '50px';
+            note.style.border = '1px solid #ff69b4';
+            note.style.color = '#fff';
+            note.style.zIndex = '100';
+            note.style.animation = 'slideIn 0.5s ease-out';
+            note.textContent = randomNote;
+            
+            document.body.appendChild(note);
+            
+            setTimeout(() => {
+                note.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => note.remove(), 500);
+            }, 5000);
+        }, 30000);
+
+        // Animation keyframes
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
